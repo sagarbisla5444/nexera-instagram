@@ -1,60 +1,128 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#0F1E3D}
-#stage{position:relative;width:1080px;height:1920px;font-family:'Inter',sans-serif;color:#F7F4EC}
-.scene{position:absolute;inset:0;padding:290px 230px 0 96px;opacity:0}
-.kick{font-family:'Poppins';font-weight:700;font-size:36px;letter-spacing:.22em;color:#C9A54C;text-transform:uppercase}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B1730}
+#stage{position:relative;width:1080px;height:1920px;font-family:'Inter',sans-serif;color:#F7F4EC;overflow:hidden}
+#bg{position:absolute;inset:0;background:linear-gradient(160deg,#0F1E3D 0%,#0B1730 55%,#132A55 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+#o1{width:760px;height:760px;background:radial-gradient(circle,#C9A54C 0%,rgba(201,165,76,0) 70%)}
+#o2{width:900px;height:900px;background:radial-gradient(circle,#2E5AA8 0%,rgba(46,90,168,0) 70%)}
+#grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(201,165,76,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(201,165,76,.06) 2px,transparent 2px);background-size:120px 120px}
+.dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#C9A54C}
+.scene{position:absolute;inset:0;padding:290px 230px 0 96px;opacity:0;transform-origin:40% 35%}
+.kick{font-family:'Poppins';font-weight:700;font-size:36px;letter-spacing:.22em;color:#C9A54C;text-transform:uppercase;display:flex;align-items:center;gap:18px}
+.kick .ln{height:4px;width:0;background:#C9A54C;border-radius:2px}
 .h{font-family:'Poppins';font-weight:700;font-size:106px;line-height:1.05;margin-top:30px}
 .h.m{font-size:90px}
-.tag{display:inline-block;margin-top:40px;background:#C9A54C;color:#0F1E3D;font-family:'Poppins';font-weight:700;font-size:44px;padding:20px 32px;border-radius:16px}
-.card{margin-top:40px;border:3px solid rgba(201,165,76,.7);border-radius:26px;padding:36px 40px;font-size:47px;line-height:1.36}
-.card b{color:#C9A54C;font-family:'Poppins'}
+.w{display:inline-block;opacity:0}
+.tag{display:inline-block;margin-top:40px;background:#C9A54C;color:#0F1E3D;font-family:'Poppins';font-weight:700;font-size:44px;padding:20px 32px;border-radius:16px;box-shadow:0 18px 50px rgba(201,165,76,.35)}
+.card{position:relative;margin-top:40px;border:3px solid rgba(201,165,76,.75);border-radius:26px;padding:36px 40px;font-size:47px;line-height:1.36;background:rgba(15,30,61,.55);overflow:hidden}
+.card b{color:#C9A54C;font-family:'Poppins';position:relative;white-space:nowrap}
+.card b .hl{position:absolute;left:0;bottom:2px;height:10px;width:0;background:rgba(201,165,76,.35);border-radius:4px}
+.card .shine{position:absolute;top:0;bottom:0;width:160px;left:-200px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-20deg)}
 .row{display:flex;gap:20px;margin-top:56px}
-.pill{flex:1;background:#17294F;border-radius:22px;padding:32px 16px;text-align:center}
+.pill{flex:1;background:#17294F;border:2px solid rgba(201,165,76,.35);border-radius:22px;padding:32px 16px;text-align:center}
 .pill .n{font-family:'Poppins';font-weight:700;font-size:60px;color:#C9A54C}
 .pill .t{font-size:34px;margin-top:8px;line-height:1.25}
 .cta{font-family:'Poppins';font-weight:700;font-size:58px;margin-top:56px;color:#C9A54C}
-.num{position:absolute;right:250px;top:1020px;font-family:'Poppins';font-weight:700;font-size:360px;color:rgba(201,165,76,.10);line-height:1}
-.brand{position:absolute;left:96px;right:230px;top:1385px;display:flex;justify-content:space-between;font-size:27px;color:#C9A54C}
+.num{position:absolute;right:250px;top:1020px;font-family:'Poppins';font-weight:700;font-size:360px;color:rgba(201,165,76,.11);line-height:1}
+.brand{position:absolute;left:96px;right:230px;top:1385px;display:flex;justify-content:space-between;font-size:27px;color:#C9A54C;z-index:5}
 .brand b{font-family:'Poppins';letter-spacing:.14em}
-.bar{position:absolute;left:0;top:240px;height:8px;background:#C9A54C}
+.bar{position:absolute;left:0;top:240px;height:8px;background:#C9A54C;z-index:5;box-shadow:0 0 18px rgba(201,165,76,.8)}
 .small{font-size:30px;opacity:.6;margin-top:44px;line-height:1.4}
 .it{opacity:0}
-</style></head><body><div id="stage"><div class="bar" id="bar"></div><div id="scenes"></div>
+#flash{position:absolute;inset:0;background:#C9A54C;opacity:0;z-index:4;pointer-events:none}
+</style></head><body><div id="stage">
+<div id="bg"></div><div id="grid"></div><div class="orb" id="o1"></div><div class="orb" id="o2"></div><div id="dots"></div>
+<div class="bar" id="bar"></div><div id="scenes"></div><div id="flash"></div>
 <div class="brand"><b>NEXERA</b><span>Financial Services · Rohtak | Haldwani</span></div></div>
 <script>
-let T=30;
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+let T=30, S=[];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1<span class="hl"></span></b>');
+const words=s=>esc(s).split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+const clamp=x=>Math.min(Math.max(x,0),1);
+const eOut=x=>1-Math.pow(1-clamp(x),3);
+const eBack=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const eIO=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 function build(spec){
-  let t=0;const box=document.getElementById('scenes');box.innerHTML='';
-  spec.scenes.forEach(sc=>{
-    const d=document.createElement('div');d.className='scene';d.dataset.a=t;t+=sc.seconds;d.dataset.b=t;
+  let t=0;const box=document.getElementById('scenes');box.innerHTML='';S=[];
+  const dots=document.getElementById('dots');dots.innerHTML='';
+  for(let i=0;i<16;i++){const d=document.createElement('div');d.className='dot';dots.appendChild(d)}
+  spec.scenes.forEach((sc,si)=>{
+    const d=document.createElement('div');d.className='scene';const a=t;t+=sc.seconds;
     let h='';
     if(sc.number) h+=`<div class="num">${esc(sc.number)}</div>`;
-    if(sc.kicker) h+=`<div class="kick it">${esc(sc.kicker)}</div>`;
-    if(sc.title) h+=`<div class="h it ${sc.title.length>38?'m':''}">${esc(sc.title)}</div>`;
-    if(sc.pills) h+=`<div class="row it">${sc.pills.map((p,i)=>`<div class="pill"><div class="n">${i+1}</div><div class="t">${esc(p)}</div></div>`).join('')}</div>`;
+    if(sc.kicker) h+=`<div class="kick it"><span class="ln"></span>${esc(sc.kicker)}</div>`;
+    if(sc.title) h+=`<div class="h ${sc.title.length>38?'m':''}">${words(sc.title)}</div>`;
+    if(sc.pills) h+=`<div class="row">${sc.pills.map((p,i)=>`<div class="pill it"><div class="n">${i+1}</div><div class="t">${esc(p)}</div></div>`).join('')}</div>`;
     if(sc.tag) h+=`<div class="tag it">${esc(sc.tag)}</div>`;
-    if(sc.card) h+=`<div class="card it">${esc(sc.card)}</div>`;
+    if(sc.card) h+=`<div class="card it">${rich(sc.card)}<span class="shine"></span></div>`;
     if(sc.cta) h+=`<div class="cta it">${esc(sc.cta)}</div>`;
     if(sc.small) h+=`<div class="small it">${esc(sc.small)}</div>`;
     d.innerHTML=h;box.appendChild(d);
+    const ws=[...d.querySelectorAll('.w')];
+    const numW=ws.find(w=>/₹|%|\d,\d/.test(w.textContent));
+    S.push({el:d,a,b:t,i:si,ws,numW,numTxt:numW?numW.textContent:null});
   });
   T=t;return t;
 }
-const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+function countUp(txt,p){
+  const m=txt.match(/[\d,]+(\.\d+)?/); if(!m) return txt;
+  const target=parseFloat(m[0].replace(/,/g,'')); const v=Math.round(target*eOut(p));
+  const f=m[0].includes(',')?v.toLocaleString('en-IN'):String(v);
+  return txt.replace(m[0],f);
+}
 function render(t){
   document.getElementById('bar').style.width=(t/T*1080)+'px';
-  document.querySelectorAll('.scene').forEach((s,si,all)=>{
-    const a=+s.dataset.a,b=+s.dataset.b,last=si==all.length-1;
-    let o=ease((t-a)/0.35)*(last?1:(1-ease((t-(b-0.35))/0.35)));
-    if(t<a||(!last&&t>b)) o=0;
-    if(si==0&&t<0.35) o=1;
-    s.style.opacity=o;
-    s.querySelectorAll('.it').forEach((el,i)=>{
-      const p=si==0?ease((t+0.5-i*0.28)/0.5):ease((t-a-0.15-i*0.28)/0.5);
-      el.style.opacity=p; el.style.transform=`translateY(${(1-p)*60}px)`;
-    });
+  // background motion
+  const o1=document.getElementById('o1'),o2=document.getElementById('o2');
+  o1.style.left=(-200+260*Math.sin(t*0.35))+'px'; o1.style.top=(120+180*Math.cos(t*0.27))+'px';
+  o2.style.left=(380+220*Math.cos(t*0.22))+'px'; o2.style.top=(1050+200*Math.sin(t*0.3))+'px';
+  document.getElementById('grid').style.transform=`translate(${(t*18)%120}px,${(t*30)%120}px) rotate(-8deg)`;
+  [...document.querySelectorAll('.dot')].forEach((d,i)=>{
+    const sp=40+((i*37)%60), x=(i*157)%1000+20+30*Math.sin(t*0.8+i), y=1900-((t*sp+i*233)%2000);
+    d.style.left=x+'px'; d.style.top=y+'px'; d.style.opacity=(0.15+0.35*((i%5)/5))*Math.min(1,(1900-y)/300);
+    d.style.transform=`scale(${0.5+(i%4)*0.35})`;
   });
+  let flash=0;
+  S.forEach((s,si)=>{
+    const {el,a,b}=s,last=si==S.length-1;
+    const inP=si==0?1:eOut((t-a)/0.45), outP=last?0:eIO((t-(b-0.35))/0.35);
+    const vis=(t>=a-0.001&&(last||t<=b));
+    el.style.opacity=vis?(si==0&&t<0.05?1:inP*(1-outP)):0;
+    if(!vis) return;
+    const dir=si%2?-1:1;
+    const kb=1+0.035*clamp((t-a)/(b-a));
+    const ix=(1-inP)*140*dir, iz=1+(1-inP)*0.08, oz=1-outP*0.12, oy=-outP*80;
+    el.style.transform=`translate(${ix}px,${oy}px) scale(${kb*iz*oz})`;
+    el.style.filter=`blur(${(1-inP)*10+outP*8}px)`;
+    if(si>0&&t-a<0.12) flash=Math.max(flash,0.10*(1-(t-a)/0.12));
+    const lt=si==0?t+0.6:t-a; // local time (hook is visible from frame 0)
+    // kicker
+    const k=el.querySelector('.kick');
+    if(k){const p=eOut((lt-0.05)/0.5);k.style.opacity=p;k.style.letterSpacing=(0.5-0.28*p)+'em';k.querySelector('.ln').style.width=(70*eOut((lt-0.1)/0.6))+'px'}
+    // words
+    s.ws.forEach((w,wi)=>{const p=eBack((lt-0.12-wi*0.07)/0.5);w.style.opacity=clamp((lt-0.12-wi*0.07)/0.25);
+      w.style.transform=`translateY(${(1-p)*70}px) rotate(${(1-p)*6}deg)`});
+    if(s.numW){const p=clamp((lt-0.15)/0.9);s.numW.textContent=countUp(s.numTxt,p)}
+    // other items
+    let base=0.35+s.ws.length*0.07;
+    el.querySelectorAll('.it:not(.kick)').forEach((it,ii)=>{
+      const st=base+ii*0.18;
+      if(it.classList.contains('pill')){const p=eBack((lt-st)/0.45);it.style.opacity=clamp((lt-st)/0.2);
+        it.style.transform=`translateY(${(1-p)*90+Math.sin((t+ii)*2)*6*clamp(lt-st-0.5)}px) scale(${0.6+0.4*p})`;return}
+      if(it.classList.contains('tag')){const p=eBack((lt-st)/0.4);it.style.opacity=clamp((lt-st)/0.15);
+        it.style.transform=`scale(${1.7-0.7*p}) rotate(${(1-p)*-6}deg)`;return}
+      if(it.classList.contains('card')){const p=eOut((lt-st)/0.55);it.style.opacity=clamp((lt-st)/0.2);
+        it.style.clipPath=`inset(0 ${100-100*p}% 0 0 round 26px)`;it.style.transform=`translateX(${(1-p)*-60}px)`;
+        const sh=it.querySelector('.shine');sh.style.left=(-200+1100*clamp((lt-st-0.5)/0.9))+'px';
+        it.querySelectorAll('.hl').forEach((hl,hi)=>hl.style.width=(100*eOut((lt-st-0.55-hi*0.15)/0.4))+'%');return}
+      const p=eOut((lt-st)/0.5);it.style.opacity=p;it.style.transform=`translateY(${(1-p)*50}px)`;
+      if(it.classList.contains('cta')) it.style.transform+=` scale(${1+0.04*Math.sin(t*5)*clamp(lt-st-0.5)})`;
+    });
+    const n=el.querySelector('.num');
+    if(n){const p=eOut((lt-0.1)/0.8);n.style.transform=`translateY(${(1-p)*200-lt*12}px)`;n.style.opacity=p}
+  });
+  document.getElementById('flash').style.opacity=flash;
 }
 </script></body></html>
