@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0F1E3D}
+#stage{position:relative;width:1080px;height:1920px;font-family:'Inter',sans-serif;color:#F7F4EC}
+.scene{position:absolute;inset:0;padding:300px 96px 0;opacity:0}
+.kick{font-family:'Poppins';font-weight:700;font-size:34px;letter-spacing:.22em;color:#C9A54C;text-transform:uppercase}
+.h{font-family:'Poppins';font-weight:700;font-size:118px;line-height:1.03;margin-top:36px}
+.h2{font-family:'Poppins';font-weight:700;font-size:96px;line-height:1.05;margin-top:30px}
+.tag{display:inline-block;margin-top:48px;background:#C9A54C;color:#0F1E3D;font-family:'Poppins';font-weight:700;font-size:46px;padding:20px 36px;border-radius:16px}
+.card{margin-top:46px;border:3px solid rgba(201,165,76,.7);border-radius:26px;padding:40px 44px;font-size:46px;line-height:1.38}
+.card b{color:#C9A54C;font-family:'Poppins'}
+.row{display:flex;gap:26px;margin-top:70px}
+.pill{flex:1;background:#17294F;border-radius:24px;padding:40px 30px;text-align:center}
+.pill .n{font-family:'Poppins';font-weight:700;font-size:72px;color:#C9A54C}
+.pill .t{font-size:36px;margin-top:10px;line-height:1.25}
+.num{position:absolute;right:80px;top:1130px;font-family:'Poppins';font-weight:700;font-size:440px;color:rgba(201,165,76,.12);line-height:1}
+.brand{position:absolute;left:96px;right:96px;bottom:150px;display:flex;justify-content:space-between;font-size:32px;color:#C9A54C}
+.brand b{font-family:'Poppins';letter-spacing:.14em}
+.bar{position:absolute;left:0;top:0;height:12px;background:#C9A54C}
+.small{font-size:30px;opacity:.6;margin-top:60px;line-height:1.4}
+.it{opacity:0}
+</style></head><body><div id="stage">
+<div class="bar" id="bar"></div>
+
+<div class="scene" id="sc0" data-a="0" data-b="4.2">
+ <div class="kick it">ITR · FY 2025-26</div>
+ <div class="h it">Missed your ITR, or filed it wrong?</div>
+ <div class="row it">
+  <div class="pill"><div class="n">1</div><div class="t">Belated<br>return</div></div>
+  <div class="pill"><div class="n">2</div><div class="t">Revised<br>return</div></div>
+  <div class="pill"><div class="n">3</div><div class="t">Updated<br>return</div></div>
+ </div>
+ <div class="h2 it" style="font-size:56px;margin-top:80px;color:#C9A54C">Which one do you need? ↓</div>
+</div>
+
+<div class="scene" id="sc1" data-a="4.2" data-b="11">
+ <div class="num">1</div>
+ <div class="kick it">Belated return</div>
+ <div class="h2 it">You didn't file at all</div>
+ <div class="tag it">Last date: 31 Dec 2026</div>
+ <div class="card it">File it late under section <b>139(4)</b>. A <b>late fee</b> applies, and some losses can't be carried forward.</div>
+</div>
+
+<div class="scene" id="sc2" data-a="11" data-b="18">
+ <div class="num">2</div>
+ <div class="kick it">Revised return</div>
+ <div class="h2 it">You filed, but made a mistake</div>
+ <div class="tag it">No extra fee till 31 Dec 2026</div>
+ <div class="card it">Fix wrong income, deductions or bank details. New this year: allowed till <b>31 Mar 2027</b>, but with a <b>fee</b> after 31 December.</div>
+</div>
+
+<div class="scene" id="sc3" data-a="18" data-b="25">
+ <div class="num">3</div>
+ <div class="kick it">Updated return (ITR-U)</div>
+ <div class="h2 it">You missed both deadlines</div>
+ <div class="tag it">Up to 4 years later</div>
+ <div class="card it">Report missed income by paying <b>additional tax</b> on top. You <b>can't</b> use it to claim a refund or lower your tax.</div>
+</div>
+
+<div class="scene" id="sc4" data-a="25" data-b="31">
+ <div class="kick it">Bottom line</div>
+ <div class="h it" style="font-size:104px">Act before 31&nbsp;December. It's the cheapest fix.</div>
+ <div class="card it" style="font-size:42px">Save this reel and share it with someone who hasn't filed yet.</div>
+ <div class="small it">General information only, not advice for your specific case. Dates as notified on 12 Dec 2026.</div>
+</div>
+
+<div class="brand"><b>NEXERA</b><span>Financial Services · Rohtak | Haldwani</span></div>
+</div>
+<script>
+const T=30;
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+function render(t){
+  document.getElementById('bar').style.width=(t/T*1080)+'px';
+  document.querySelectorAll('.scene').forEach(s=>{
+    const a=+s.dataset.a,b=+s.dataset.b;
+    let o=ease((t-a)/0.35)*(1-ease((t-(b-0.35))/0.35));
+    if(t<a||t>b) o=0;
+    s.style.opacity=o;
+    s.querySelectorAll('.it').forEach((el,i)=>{
+      const p=ease((t-a-0.15-i*0.28)/0.5);
+      el.style.opacity=p; el.style.transform=`translateY(${(1-p)*60}px)`;
+    });
+  });
+}
+render(0);
+</script></body></html>

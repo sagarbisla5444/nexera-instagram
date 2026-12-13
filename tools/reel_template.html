@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0F1E3D}
+#stage{position:relative;width:1080px;height:1920px;font-family:'Inter',sans-serif;color:#F7F4EC}
+.scene{position:absolute;inset:0;padding:300px 96px 0;opacity:0}
+.kick{font-family:'Poppins';font-weight:700;font-size:34px;letter-spacing:.22em;color:#C9A54C;text-transform:uppercase}
+.h{font-family:'Poppins';font-weight:700;font-size:110px;line-height:1.04;margin-top:36px}
+.h.m{font-size:92px}
+.tag{display:inline-block;margin-top:48px;background:#C9A54C;color:#0F1E3D;font-family:'Poppins';font-weight:700;font-size:46px;padding:20px 36px;border-radius:16px}
+.card{margin-top:46px;border:3px solid rgba(201,165,76,.7);border-radius:26px;padding:40px 44px;font-size:46px;line-height:1.38}
+.card b{color:#C9A54C;font-family:'Poppins'}
+.row{display:flex;gap:26px;margin-top:70px}
+.pill{flex:1;background:#17294F;border-radius:24px;padding:40px 26px;text-align:center}
+.pill .n{font-family:'Poppins';font-weight:700;font-size:72px;color:#C9A54C}
+.pill .t{font-size:36px;margin-top:10px;line-height:1.25}
+.cta{font-family:'Poppins';font-weight:700;font-size:56px;margin-top:70px;color:#C9A54C}
+.num{position:absolute;right:80px;top:1130px;font-family:'Poppins';font-weight:700;font-size:440px;color:rgba(201,165,76,.12);line-height:1}
+.brand{position:absolute;left:96px;right:96px;bottom:150px;display:flex;justify-content:space-between;font-size:32px;color:#C9A54C}
+.brand b{font-family:'Poppins';letter-spacing:.14em}
+.bar{position:absolute;left:0;top:0;height:12px;background:#C9A54C}
+.small{font-size:30px;opacity:.6;margin-top:60px;line-height:1.4}
+.it{opacity:0}
+</style></head><body><div id="stage"><div class="bar" id="bar"></div><div id="scenes"></div>
+<div class="brand"><b>NEXERA</b><span>Financial Services · Rohtak | Haldwani</span></div></div>
+<script>
+let T=30;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function build(spec){
+  let t=0;const box=document.getElementById('scenes');box.innerHTML='';
+  spec.scenes.forEach(sc=>{
+    const d=document.createElement('div');d.className='scene';d.dataset.a=t;t+=sc.seconds;d.dataset.b=t;
+    let h='';
+    if(sc.number) h+=`<div class="num">${esc(sc.number)}</div>`;
+    if(sc.kicker) h+=`<div class="kick it">${esc(sc.kicker)}</div>`;
+    if(sc.title) h+=`<div class="h it ${sc.title.length>38?'m':''}">${esc(sc.title)}</div>`;
+    if(sc.pills) h+=`<div class="row it">${sc.pills.map((p,i)=>`<div class="pill"><div class="n">${i+1}</div><div class="t">${esc(p)}</div></div>`).join('')}</div>`;
+    if(sc.tag) h+=`<div class="tag it">${esc(sc.tag)}</div>`;
+    if(sc.card) h+=`<div class="card it">${esc(sc.card)}</div>`;
+    if(sc.cta) h+=`<div class="cta it">${esc(sc.cta)}</div>`;
+    if(sc.small) h+=`<div class="small it">${esc(sc.small)}</div>`;
+    d.innerHTML=h;box.appendChild(d);
+  });
+  T=t;return t;
+}
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+function render(t){
+  document.getElementById('bar').style.width=(t/T*1080)+'px';
+  document.querySelectorAll('.scene').forEach((s,si,all)=>{
+    const a=+s.dataset.a,b=+s.dataset.b,last=si==all.length-1;
+    let o=ease((t-a)/0.35)*(last?1:(1-ease((t-(b-0.35))/0.35)));
+    if(t<a||(!last&&t>b)) o=0;
+    if(si==0&&t<0.35) o=1;
+    s.style.opacity=o;
+    s.querySelectorAll('.it').forEach((el,i)=>{
+      const p=si==0?ease((t+0.5-i*0.28)/0.5):ease((t-a-0.15-i*0.28)/0.5);
+      el.style.opacity=p; el.style.transform=`translateY(${(1-p)*60}px)`;
+    });
+  });
+}
+</script></body></html>
