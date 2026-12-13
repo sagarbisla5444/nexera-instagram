@@ -8,50 +8,59 @@
     "Who pays",
     "How much",
     "If you miss"
-   ]
+   ],
+   "say": "Nobody tells you advance tax is due on fifteenth December."
   },
   {
    "seconds": 3.5,
    "kicker": "Who pays",
    "number": "1",
    "title": "Tax ₹10,000+ after TDS?",
-   "card": "Then advance tax applies to **you**."
+   "card": "Then advance tax applies to **you**.",
+   "say": "If your tax after TDS is ten thousand rupees or more, this is you."
   },
   {
    "seconds": 4.5,
    "kicker": "Easy to miss",
    "number": "2",
    "title": "Salary TDS won't cover these",
-   "card": "**Rent**, **FD interest**, **freelance fees**, **share profits**."
+   "card": "**Rent**, **FD interest**, **freelance fees**, **share profits**.",
+   "say": "Rent, F D interest, freelance fees, share profits. Salary TDS usually won't cover them."
   },
   {
    "seconds": 3.5,
    "kicker": "How much",
    "number": "3",
    "title": "75% of this year's tax",
-   "tag": "Paid by 15 December 2026"
+   "tag": "Paid by 15 December 2026",
+   "say": "By fifteenth December, seventy five percent of this year's tax should be paid."
   },
   {
    "seconds": 4,
    "kicker": "If you miss it",
    "number": "4",
    "title": "1% a month on the gap",
-   "card": "Simple interest on the shortfall, for **three months**."
+   "card": "Simple interest on the shortfall, for **three months**.",
+   "say": "Short? You pay one percent a month on the gap, for three months."
   },
   {
    "seconds": 3,
    "kicker": "Exempt",
    "number": "5",
    "title": "60+ with no business income?",
-   "card": "Resident seniors: **no advance tax**."
+   "card": "Resident seniors: **no advance tax**.",
+   "say": "Over sixty, resident, with no business income? You're exempt."
   },
   {
    "seconds": 4,
    "kicker": "2 days left",
    "title": "Check your advance tax today",
    "cta": "Save this. Share it.",
-   "small": "General information only, not advice for your specific case. Income-tax Act, 2025, tax year 2026-27."
+   "small": "General information only, not advice for your specific case. Income-tax Act, 2025, tax year 2026-27.",
+   "say": "Two days left. Check your advance tax today. Save this, and share it."
   }
  ],
- "music": "music.m4a"
+ "music": "auto",
+ "music_seed": 347,
+ "voice": "hm_omega"
 }
