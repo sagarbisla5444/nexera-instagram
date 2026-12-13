@@ -1,0 +1,57 @@
+{
+ "scenes": [
+  {
+   "seconds": 3.5,
+   "kicker": "Due in 2 days",
+   "title": "Advance tax: due 15 Dec",
+   "pills": [
+    "Who pays",
+    "How much",
+    "If you miss"
+   ]
+  },
+  {
+   "seconds": 3.5,
+   "kicker": "Who pays",
+   "number": "1",
+   "title": "Tax ₹10,000+ after TDS?",
+   "card": "Then advance tax applies to **you**."
+  },
+  {
+   "seconds": 4.5,
+   "kicker": "Easy to miss",
+   "number": "2",
+   "title": "Salary TDS won't cover these",
+   "card": "**Rent**, **FD interest**, **freelance fees**, **share profits**."
+  },
+  {
+   "seconds": 3.5,
+   "kicker": "How much",
+   "number": "3",
+   "title": "75% of this year's tax",
+   "tag": "Paid by 15 December 2026"
+  },
+  {
+   "seconds": 4,
+   "kicker": "If you miss it",
+   "number": "4",
+   "title": "1% a month on the gap",
+   "card": "Simple interest on the shortfall, for **three months**."
+  },
+  {
+   "seconds": 3,
+   "kicker": "Exempt",
+   "number": "5",
+   "title": "60+ with no business income?",
+   "card": "Resident seniors: **no advance tax**."
+  },
+  {
+   "seconds": 4,
+   "kicker": "2 days left",
+   "title": "Check your advance tax today",
+   "cta": "Save this. Share it.",
+   "small": "General information only, not advice for your specific case. Income-tax Act, 2025, tax year 2026-27."
+  }
+ ],
+ "music": "music.m4a"
+}
