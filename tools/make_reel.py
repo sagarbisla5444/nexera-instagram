@@ -3,8 +3,8 @@ Usage: python3 make_reel.py spec.json out.mp4 [--preview preview.jpg]
 Spec: {"scenes":[{"seconds":4,"kicker":"..","title":"..","pills":[..],"tag":"..","card":"text with **bold**","cta":"..","small":"..","number":"1"}]}
 The first scene is the hook: it is fully visible at frame 0 (no fade-in) so the cover and first second read instantly.
 Optional "music": path to an audio file (royalty-free only) or "auto" (generated to the right length; "music_seed" picks the variation).
-Optional per-scene "say": narration text (Kokoro voice, default hm_omega Indian male). Scene length then follows the spoken line.
-Write "say" for the ear: numbers and dates in words ("fifteenth December", "ten thousand rupees"), "F D" for FD.
+Optional per-scene "say": Hinglish narration (Sarvam Bulbul v3, voice aditya). Scene length then follows the spoken line.
+Write "say" in Hinglish: Hindi in Devanagari, English terms in English letters.
 """
 import sys, json, asyncio, subprocess, os, pathlib
 from playwright.async_api import async_playwright
@@ -22,7 +22,7 @@ if any(sc.get('say') for sc in spec['scenes']):
     clips, sr = [], 24000
     for sc in spec['scenes']:
         if sc.get('say'):
-            a, sr = synth(sc['say'], voice=spec.get('voice', 'hm_omega'), speed=spec.get('speed', 1.05))
+            a, sr = synth(sc['say'], voice=spec.get('voice', 'aditya'), speed=spec.get('speed', 1.2))
             sc['seconds'] = round(max(sc.get('min_seconds', 2.5), LEAD + len(a) / sr + TAIL), 2)
             clips.append(a)
         else:
