@@ -1,0 +1,22 @@
+{
+ "scenes": [
+  {"seconds": 3.5, "kicker": "Due 31 December", "title": "GSTR-9: due 31 Dec", "pills": ["Who files", "Who's exempt", "If you're late"],
+   "say": "किसी ने नहीं बताया होगा, GSTR-9 31 December तक file करना है।"},
+  {"seconds": 3.5, "kicker": "What it is", "number": "1", "title": "GST annual return", "tag": "For FY 2025-26",
+   "say": "ये FY 2025-26 का GST annual return है।"},
+  {"seconds": 4, "kicker": "Who's exempt", "number": "2", "title": "Turnover up to ₹2 crore?", "card": "GSTR-9 is **optional** for you this year.",
+   "say": "Turnover दो crore तक है? तो इस साल GSTR-9 ज़रूरी नहीं।"},
+  {"seconds": 3.5, "kicker": "Bigger businesses", "number": "3", "title": "GSTR-9C above ₹5 crore", "card": "Self-certified **reconciliation statement**.",
+   "say": "पाँच crore से ऊपर? तो GSTR-9C भी भरना है।"},
+  {"seconds": 4, "kicker": "Before you start", "number": "4", "title": "GSTR-1 and 3B first", "card": "The portal won't accept GSTR-9 until **every month** is filed.",
+   "say": "पहले सारे GSTR-1 और GSTR-3B file कीजिए, वरना portal GSTR-9 नहीं लेगा।"},
+  {"seconds": 4, "kicker": "If you're late", "number": "5", "title": "₹50 a day late fee", "card": "Turnover up to ₹5 crore. Capped at **0.04%** of turnover.",
+   "say": "Late हुए तो, पाँच crore तक turnover पर पचास रुपये रोज़ late fee।"},
+  {"seconds": 4, "kicker": "Before 31 Dec", "title": "Check your GSTR-9 today", "cta": "Save this. Share it.",
+   "small": "General information only, not advice for your specific case. CGST Rule 80; Notification 07/2023-CT; 15/2025-CT.",
+   "say": "31 December से पहले GSTR-9 check कर लीजिए। Save और share कीजिए।"}
+ ],
+ "music": "auto",
+ "music_seed": 348,
+ "voice": "aditya"
+}
