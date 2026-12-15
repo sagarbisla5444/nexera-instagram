@@ -1,0 +1,66 @@
+{
+ "scenes": [
+  {
+   "seconds": 4,
+   "kicker": "Until 31 December",
+   "title": "Don't let 31 Dec take your refund",
+   "pills": [
+    "Who",
+    "Late fee",
+    "After that"
+   ],
+   "say": "31 December के बाद आपका tax refund अटक सकता है।"
+  },
+  {
+   "seconds": 4,
+   "kicker": "Who this is for",
+   "number": "1",
+   "title": "TDS cut, but no ITR filed?",
+   "card": "On **salary**, **FD interest** or **freelance fees** in FY 2025‑26.",
+   "say": "TDS कटा, लेकिन ITR file नहीं की? तो ये आपके लिए है।"
+  },
+  {
+   "seconds": 4,
+   "kicker": "How refunds work",
+   "number": "2",
+   "title": "Extra TDS needs an ITR",
+   "card": "Paid more than your actual tax? You claim it back **by filing**.",
+   "say": "ज़्यादा TDS कटा है, तो refund ITR file करने पर ही मिलेगा।"
+  },
+  {
+   "seconds": 4,
+   "kicker": "Still open",
+   "number": "3",
+   "title": "File a belated return",
+   "tag": "By 31 December 2026",
+   "say": "Due date निकल गई? 31 December तक belated return भर सकते हैं।"
+  },
+  {
+   "seconds": 4.5,
+   "kicker": "Late fee",
+   "number": "4",
+   "title": "₹1,000 or ₹5,000",
+   "card": "**₹1,000** up to ₹5 lakh total income. **₹5,000** above. If you had to file.",
+   "say": "Late fee पाँच लाख तक income पर एक हज़ार, ऊपर पाँच हज़ार।"
+  },
+  {
+   "seconds": 4,
+   "kicker": "From 1 January",
+   "number": "5",
+   "title": "ITR-U can't claim a refund",
+   "card": "It's for **adding income** or paying **more tax**.",
+   "say": "उसके बाद ITR-U है, लेकिन उससे refund claim नहीं होता।"
+  },
+  {
+   "seconds": 5,
+   "kicker": "Before 31 Dec",
+   "title": "Check your tax refund today",
+   "cta": "Save this. Share it.",
+   "small": "General information only, not advice for your specific case. AY 2026-27, Income-tax Act, 1961, s.139(4), 139(8A), 234F.",
+   "say": "31 December से पहले अपना tax refund check कीजिए। Save और share कीजिए।"
+  }
+ ],
+ "music": "auto",
+ "music_seed": 349,
+ "voice": "aditya"
+}
