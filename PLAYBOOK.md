@@ -32,7 +32,7 @@ Tools: `tools/make_story.py spec.json outdir` renders story frames (1080x1920 JP
 1. **Reel teaser:** one frame with the reel's hook as the title, kicker "New reel", text "Watch it on our profile".
 2. **Tip or countdown:** one frame. If a tax/GST/MCA due date is within 14 days, a countdown ("**X days** to <deadline>" + who it applies to); otherwise a myth-buster or one-line tip linked to that week's highlight topic.
 
-**Once a week (Wednesday):** one evergreen **highlight series** of 5–7 frames (frame 1 = big topic word + "Tap through. Save this for later." + `tap`, last frame = disclaimer). Rotate the five highlights: GST → ITR → Deadlines → Tax Tips → Business Setup. Done so far: `highlights/gst-benefits` (16 Dec 2026). Ideas queue: ITR documents checklist; old vs new tax regime basics; 7 GST mistakes that bring notices; Pvt Ltd vs LLP vs proprietorship; monthly GST calendar; TDS on rent and freelance payments; what to do after an income tax notice.
+**Once a week (Wednesday):** one evergreen **highlight series** of 5–7 frames (frame 1 = big topic word + "Tap through. Save this for later." + `tap`, last frame = disclaimer). Rotate the five highlights: GST → ITR → Deadlines → Tax Tips → Business Setup. Done so far: `highlights/gst-benefits` (posted 16 Dec 2026). Log every story post in `data/stories.csv`. Ideas queue: ITR documents checklist; old vs new tax regime basics; 7 GST mistakes that bring notices; Pvt Ltd vs LLP vs proprietorship; monthly GST calendar; TDS on rent and freelance payments; what to do after an income tax notice.
 
 **Posting:** after the owner's YES, post each frame in order with `execute_action` → `create_story` (`image_url` = raw GitHub URL), right after the reel goes live. Stories take no caption.
 
