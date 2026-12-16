@@ -17,4 +17,4 @@ Facts (checked 14 Dec 2026):
 - GSTR-9C above ₹5 cr, self-certified: TaxAj, KNM India, Veritect.
 - No extension notified as of articles dated 25-26 Nov / 1 Dec 2026; recheck CBIC before publishing.
 
-Render status: SARVAM_API_KEY missing in this run, so the voiced reel.mp4 was NOT rendered. preview.jpg is from a no-voice draft.
+Render status: voiced reel.mp4 rendered 16 Dec 2026 (39.8s). Facts rechecked 16 Dec: no extension found (Taxmann updated 6 Dec, TaxAj, KNM India).
