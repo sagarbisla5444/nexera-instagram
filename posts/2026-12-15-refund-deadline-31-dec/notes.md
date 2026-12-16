@@ -13,4 +13,4 @@ Facts (checked 15 Dec 2026):
 - Fee applies only if required to file: CAclubindia. Condonation of delay exists but is discretionary (Business Today), so the caption says "usual option".
 - No extension of 31 Dec found. Recheck before publishing.
 
-Render status: SARVAM_API_KEY missing again, so there is no voiced reel.mp4. reel-no-voice.mp4 is a music-only draft; publish it only if the owner explicitly accepts no voice. spec.json has the Hinglish narration ready.
+Render status: voiced reel.mp4 rendered 16 Dec 2026 (32.5 s). 31 Dec deadline rechecked the same day, no extension found. Awaiting the owner's YES.
