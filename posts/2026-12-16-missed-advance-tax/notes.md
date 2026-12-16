@@ -16,4 +16,4 @@ Facts (checked 16 Dec 2026):
 - 10,000 threshold; presumptive single date 15 March; resident 60+ without business income exempt: incometaxindia.gov.in PDF, Business Today, Taxmann, CAclubindia.
 - No extension of 15 December found. Recheck before publishing.
 
-Render status: SARVAM_API_KEY missing again, so there is no voiced reel.mp4. reel-no-voice.mp4 is a music-only draft; publish it only if the owner explicitly accepts no voice. spec.json has the Hinglish narration ready.
+Render status: voiced reel.mp4 (Sarvam, Aditya) rendered 16 Dec 19:09 IST, 35 s. Awaiting owner approval.
