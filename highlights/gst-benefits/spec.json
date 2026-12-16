@@ -1,0 +1,51 @@
+{
+ "frames": [
+  {
+   "kicker": "GST",
+   "title": "5 benefits of GST most small businesses miss",
+   "text": "Tap through. Save this for later.",
+   "tap": "Tap →",
+   "big": "GST"
+  },
+  {
+   "kicker": "Benefit",
+   "big": "01",
+   "title": "Input tax credit",
+   "text": "GST you pay on purchases is set off against GST on your sales. **You only pay the difference.**"
+  },
+  {
+   "kicker": "Benefit",
+   "big": "02",
+   "title": "Bigger buyers prefer you",
+   "text": "Registered buyers can claim credit only when **your GST invoice and return** show up in their records. File on time and you stay their preferred supplier."
+  },
+  {
+   "kicker": "Benefit",
+   "big": "03",
+   "title": "Sell to other states",
+   "text": "Selling **goods to another state** needs GST registration, whatever your turnover. Registration opens that market."
+  },
+  {
+   "kicker": "Benefit",
+   "big": "04",
+   "title": "On-time filing saves money",
+   "list": [
+    "Late fee: **₹50 a day** (₹20 for nil returns)",
+    "Interest: **18% a year** on tax paid late",
+    "Long gaps can block your **e-way bills**"
+   ]
+  },
+  {
+   "kicker": "Benefit",
+   "big": "05",
+   "title": "Don't lose old credit",
+   "text": "Returns older than **3 years** can no longer be filed. The input tax credit in them is lost for good."
+  },
+  {
+   "kicker": "Who must register",
+   "title": "Turnover limits",
+   "box": "Goods: **₹40 lakh** in most states, **₹20 lakh** in Uttarakhand\nServices: **₹20 lakh** in most states",
+   "small": "General information only, not advice for your specific case. Limits as notified on 16 Dec 2026."
+  }
+ ]
+}

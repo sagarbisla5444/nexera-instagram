@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+.f{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Inter',sans-serif;color:#F7F4EC;background:linear-gradient(160deg,#0F1E3D 0%,#0B1730 55%,#132A55 100%)}
+.f .glow{position:absolute;width:900px;height:900px;border-radius:50%;filter:blur(110px);opacity:.45;background:radial-gradient(circle,#C9A54C 0%,rgba(201,165,76,0) 70%)}
+.f .grid{position:absolute;inset:-100px;background-image:linear-gradient(rgba(201,165,76,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(201,165,76,.05) 2px,transparent 2px);background-size:120px 120px;transform:rotate(-8deg)}
+.in{position:absolute;left:90px;right:90px;top:300px;bottom:360px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:'Poppins';font-weight:700;font-size:30px;letter-spacing:.2em;color:#C9A54C;text-transform:uppercase}
+.top .c{letter-spacing:.05em;opacity:.8}
+.big{font-family:'Poppins';font-weight:700;font-size:250px;line-height:1;color:#C9A54C;margin-top:40px}
+.h{font-family:'Poppins';font-weight:700;font-size:96px;line-height:1.06;margin-top:40px}
+.h.m{font-size:80px}
+.p{font-size:48px;line-height:1.4;margin-top:44px;color:#E9E4D6}
+.p b{color:#C9A54C;font-family:'Poppins'}
+.box{margin-top:50px;border:3px solid rgba(201,165,76,.75);border-radius:28px;padding:40px 44px;font-size:44px;line-height:1.4;background:rgba(15,30,61,.6)}
+.box b{color:#C9A54C;font-family:'Poppins'}
+.list{margin-top:48px;list-style:none}
+.list li{font-size:46px;line-height:1.35;padding-left:62px;position:relative;margin-bottom:30px}
+.list li:before{content:'';position:absolute;left:0;top:16px;width:28px;height:28px;border-radius:50%;background:#C9A54C}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:28px;color:#C9A54C}
+.foot b{font-family:'Poppins';letter-spacing:.14em}
+.tap{font-family:'Poppins';font-weight:700;font-size:34px;color:#0F1E3D;background:#C9A54C;padding:16px 28px;border-radius:40px}
+.small{font-size:28px;opacity:.6;line-height:1.4;margin-top:36px}
+.cover{position:relative;width:1080px;height:1920px;background:#0F1E3D;display:flex;align-items:center;justify-content:center}
+.cover .ring{width:620px;height:620px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1C3566,#0F1E3D 70%);border:10px solid #C9A54C;display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="out"></div>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+function frame(sp,i,n){
+  let h=`<div class="f" id="f${i}"><div class="grid"></div><div class="glow" style="left:${i%2?-300:380}px;top:${i%2?1100:-250}px"></div><div class="in">`;
+  h+=`<div class="top"><span>${esc(sp.kicker||'')}</span><span class="c">${n>1?(i+1)+' / '+n:''}</span></div>`;
+  if(sp.big) h+=`<div class="big">${esc(sp.big)}</div>`;
+  if(sp.title) h+=`<div class="h ${sp.title.length>34?'m':''}">${esc(sp.title)}</div>`;
+  if(sp.text) h+=`<div class="p">${esc(sp.text)}</div>`;
+  if(sp.list) h+=`<ul class="list">${sp.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(sp.box) h+=`<div class="box">${esc(sp.box)}</div>`;
+  if(sp.small) h+=`<div class="small">${esc(sp.small)}</div>`;
+  h+=`<div class="foot"><span><b>NEXERA</b><br>Financial Services · Rohtak | Haldwani</span>${sp.tap?`<span class="tap">${esc(sp.tap)}</span>`:''}</div></div></div>`;
+  return h;
+}
+const ICONS={
+ gst:'<svg width="330" height="330" viewBox="0 0 100 100" fill="none" stroke="#C9A54C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 10h50v80l-8-6-8 6-9-6-9 6-8-6-8 6z"/><path d="M36 32h28M36 46h28M36 60h16"/></svg>',
+ itr:'<svg width="330" height="330" viewBox="0 0 100 100" fill="none" stroke="#C9A54C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M28 8h32l16 16v68H28z"/><path d="M60 8v16h16"/><path d="M38 58l9 9 17-20"/></svg>',
+ deadlines:'<svg width="330" height="330" viewBox="0 0 100 100" fill="none" stroke="#C9A54C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="20" width="72" height="68" rx="8"/><path d="M14 40h72M32 10v18M68 10v18"/><circle cx="50" cy="64" r="11"/><path d="M50 58v6l4 3"/></svg>',
+ tips:'<svg width="330" height="330" viewBox="0 0 100 100" fill="none" stroke="#C9A54C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 10a26 26 0 0 0-15 47c3 2 5 6 5 10v4h20v-4c0-4 2-8 5-10a26 26 0 0 0-15-47z"/><path d="M40 80h20M43 90h14"/></svg>',
+ business:'<svg width="330" height="330" viewBox="0 0 100 100" fill="none" stroke="#C9A54C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 90h76M20 90V38l30-24 30 24v52"/><path d="M38 90V64h24v26M34 46h8M58 46h8"/></svg>'
+};
+function build(spec){
+  const o=document.getElementById('out');
+  if(spec.covers){o.innerHTML=spec.covers.map((c,i)=>`<div class="cover" id="f${i}"><div class="ring">${ICONS[c]}</div></div>`).join('');return spec.covers.length}
+  o.innerHTML=spec.frames.map((f,i)=>frame(f,i,spec.frames.length)).join('');return spec.frames.length;
+}
+</script></body></html>

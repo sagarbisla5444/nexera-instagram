@@ -24,3 +24,16 @@ Tools: `tools/make_reel.py` (renders a reel from a JSON spec, `--preview` makes 
 
 ## Publish time
 Default **18:30 IST** (Mon–Fri) and **12:30 IST** (Sat–Sun). After 15 reels, compare views and reach by posting hour in `data/performance.csv` and move to the best-performing hour; write the change and reason here.
+
+## Daily stories and highlights
+Tools: `tools/make_story.py spec.json outdir` renders story frames (1080x1920 JPEG, text kept inside the story safe zone) from `tools/story_template.html`. Same hard rules as reels: facts checked by two sources, informative only, disclaimer on the last frame, owner approval before posting.
+
+**Every day** (send together with the reel for one approval):
+1. **Reel teaser:** one frame with the reel's hook as the title, kicker "New reel", text "Watch it on our profile".
+2. **Tip or countdown:** one frame. If a tax/GST/MCA due date is within 14 days, a countdown ("**X days** to <deadline>" + who it applies to); otherwise a myth-buster or one-line tip linked to that week's highlight topic.
+
+**Once a week (Wednesday):** one evergreen **highlight series** of 5–7 frames (frame 1 = big topic word + "Tap through. Save this for later." + `tap`, last frame = disclaimer). Rotate the five highlights: GST → ITR → Deadlines → Tax Tips → Business Setup. Done so far: `highlights/gst-benefits` (16 Dec 2026). Ideas queue: ITR documents checklist; old vs new tax regime basics; 7 GST mistakes that bring notices; Pvt Ltd vs LLP vs proprietorship; monthly GST calendar; TDS on rent and freelance payments; what to do after an income tax notice.
+
+**Posting:** after the owner's YES, post each frame in order with `execute_action` → `create_story` (`image_url` = raw GitHub URL), right after the reel goes live. Stories take no caption.
+
+**Highlights:** Instagram's API cannot add stories to Highlights, so in the approval message say which frames belong in which highlight (GST, ITR, Deadlines, Tax Tips, Business Setup). Only evergreen frames go to highlights, never countdowns or reel teasers. The owner adds them in the app: Profile → the highlight circle → ⋯ → Edit highlight → Stories → tick the new ones. Highlight covers are in `highlights/covers/`.
