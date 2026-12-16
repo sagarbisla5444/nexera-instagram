@@ -1,0 +1,27 @@
+{
+ "frames": [
+  {
+   "kicker": "About",
+   "title": "NEXERA Financial Services",
+   "text": "Tax, GST, accounting and business compliance for individuals and businesses in **Haryana** and **Uttarakhand**.",
+   "box": "Offices in **Kalanaur (Rohtak)** and **Haldwani**"
+  },
+  {
+   "kicker": "What we do",
+   "title": "Our services",
+   "list": [
+    "Income tax returns (ITR)",
+    "GST registration and returns",
+    "Accounting and bookkeeping",
+    "Company and LLP registration",
+    "MCA / ROC compliance"
+   ]
+  },
+  {
+   "kicker": "Where we are",
+   "title": "Two offices",
+   "box": "**Kalanaur, Rohtak** (Haryana)\nNear Jio Mart, Kalanaur, Rohtak 124113\n\n**Haldwani** (Uttarakhand)\nDC Complex, 2nd Floor, Haldwani, Nainital 263139",
+   "small": "Follow for weekly tax and GST updates."
+  }
+ ]
+}
