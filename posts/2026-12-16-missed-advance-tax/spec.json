@@ -1,0 +1,66 @@
+{
+ "scenes": [
+  {
+   "seconds": 4,
+   "kicker": "Missed 15 December?",
+   "title": "1 day late = 3 months' interest",
+   "pills": [
+    "The cost",
+    "Next dates",
+    "Who's okay"
+   ],
+   "say": "Advance tax एक दिन late, और interest पूरे तीन महीने का।"
+  },
+  {
+   "seconds": 4.5,
+   "kicker": "The cost",
+   "number": "1",
+   "title": "₹600 on a ₹20,000 gap",
+   "card": "**1% a month** on the shortfall, always for **three months**.",
+   "say": "बीस हज़ार कम भरा? तो छह सौ रुपये interest लगेगा।"
+  },
+  {
+   "seconds": 4,
+   "kicker": "Next date",
+   "number": "2",
+   "title": "100% due by 15 March 2027",
+   "card": "Still short then? **1%** on that gap too.",
+   "say": "अगली date 15 March है, तब तक पूरा 100 percent tax जमा होना चाहिए।"
+  },
+  {
+   "seconds": 4.5,
+   "kicker": "The bigger one",
+   "number": "3",
+   "title": "Under 90% paid by 31 March?",
+   "card": "Another **1% a month** on the unpaid tax, from **1 April**.",
+   "say": "31 March तक 90 percent से कम भरा, तो April से हर महीने 1 percent और।"
+  },
+  {
+   "seconds": 4.5,
+   "kicker": "Share profits",
+   "number": "4",
+   "title": "A gain you didn't expect?",
+   "card": "Pay its tax in the **next instalment**. No late-instalment interest on it.",
+   "say": "अचानक share profit हुआ? उसका tax अगली instalment में भरिए, ये interest नहीं लगेगा।"
+  },
+  {
+   "seconds": 4.5,
+   "kicker": "Who's okay",
+   "number": "5",
+   "title": "No December date for these",
+   "card": "**Presumptive** scheme: one date, 15 March. **Resident 60+**, no business income: exempt.",
+   "say": "Presumptive scheme में हैं? तो आपकी एक ही date है, 15 March।"
+  },
+  {
+   "seconds": 5,
+   "kicker": "1 day late?",
+   "title": "Check your gap today",
+   "cta": "Save this. Share it.",
+   "small": "General information only, not advice for your specific case. Income-tax Act, 2025, s.424 and 425, tax year 2026-27.",
+   "say": "एक दिन late हुए? आज ही अपना gap check कीजिए। Save और share कीजिए।"
+  }
+ ],
+ "music": "auto",
+ "music_seed": 350,
+ "voice": "aditya"
+}
