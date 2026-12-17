@@ -17,3 +17,7 @@ Facts (checked 16 Dec 2026):
 - No extension of 15 December found. Recheck before publishing.
 
 Render status: voiced reel.mp4 (Sarvam, Aditya) rendered 16 Dec 19:09 IST, 35 s. Awaiting owner approval.
+
+17 Dec 2026, 21:18 IST run (second run of the day): SARVAM_API_KEY still missing, so no new reel was made. Two reels had already been posted today (refund deadline 18:31, Story Files ep 01 20:03). This voiced, unposted reel is offered again; stories updated to the 3-day GSTR-3B countdown. Not posted without a YES.
+Rechecked 17 Dec: 15 Dec instalment interest 1% x 3 months = 3% (s.425), even for one day (acctsnap, credsense, Business Standard); 100% by 15 March 2027, 90% rule from 1 April (acctsnap, credsense); capital gains relief, resident 60+ exemption (acctsnap, credsense, 1Finance); presumptive 15 March (acctsnap, 1Finance). GSTR-3B for November due 20 Dec (CAclubindia, SAG Infotech). No extension found.
+Instagram stats unchanged from this morning's rows (Windsor cache about 5.6 hours old), so no new rows were added.
