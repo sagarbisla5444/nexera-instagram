@@ -14,3 +14,8 @@ Facts (checked 15 Dec 2026):
 - No extension of 31 Dec found. Recheck before publishing.
 
 Render status: voiced reel.mp4 rendered 16 Dec 2026 (32.5 s). 31 Dec deadline rechecked the same day, no extension found. Awaiting the owner's YES.
+
+17 Dec 2026 run: SARVAM_API_KEY was missing from the environment, so no new reel was made. This already voiced, unposted reel is offered instead, with stories (teaser + GSTR-3B countdown).
+Learning: GSTR-9 reel (16 Dec) 63 views, skip 71.4% (lowest so far), avg watch 5.2s. Advance tax 126 views, skip 75.7%. Both used the "Nobody tells you" hook; four posts is still too few to call a winner.
+Rechecked 17 Dec: belated return 31 Dec 2026, fee 1,000/5,000, ITR-U cannot increase a refund (incometax.gov.in FAQ 7, 13, 25; TaxGuru). No extension found; the CBDT AY 2026-27 extension covers audit cases' original due date only. GSTR-3B for November due 20 Dec (busy.in, ebizfiling).
+Awaiting the owner's YES. If posted after 17 Dec, update the "3 days" countdown.
