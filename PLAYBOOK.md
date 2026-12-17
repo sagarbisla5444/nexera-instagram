@@ -40,3 +40,6 @@ Tools: `tools/make_story.py spec.json outdir` renders story frames (1080x1920 JP
 
 ## Content mix (set by the owner, 16 Dec 2026)
 Across each week of reels and stories aim for: **60% educational** (deadlines, explainers, myths, how-tos), **25% trust & expertise** (how a filing is prepared step by step, common mistakes seen in practice without naming clients, the team and office, law changes explained, Q&A from followers' questions), **15% services information**: what NEXERA does and which documents each service needs, stated plainly as facts. Under ICAI rules this 15% never includes fees, discounts, offers, "book now" pitches, guarantees, rankings or testimonials. Track the week's mix in `notes.md` and balance it on Fridays.
+
+## Story Files series: standing approval (owner, 17 Dec 2026)
+The owner uploaded the 7 finished "NEXERA Story Files" videos and asked for one to be posted every day at **19:00 IST without asking again**. This covers ONLY `posts/story-files/ep02` to `ep08`, one per day from 18 to 24 Dec 2026 in episode order. Every other reel and story still needs its own YES (hard rule 1). Posting is scheduled from the owner's 17 Dec session, so the daily routine must not post these itself.
