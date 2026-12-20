@@ -1,0 +1,7 @@
+{"slides":[
+{"dark":true,"swipe":true,"kicker":"For shop owners","title":"Keeping the bill isn't enough","cards":[["1","Is the bill right?"],["2","Is it in GSTR-2B?"],["3","Is it paid in time?"]],"text":"3 checks before you claim GST credit (ITC) on a purchase."},
+{"kicker":"Check 1 · The bill","title":"Read the bill before you file it","badge":"Do this the day it arrives","list":["Your **name and GSTIN** are written correctly","The supplier's GSTIN, invoice number and date are there","Taxable value and **GST amount** add up"]},
+{"kicker":"Check 2 · GSTR-2B","title":"Find the same bill in GSTR-2B","badge":"Every month, before GSTR-3B","list":["GSTR-2B shows the bills your **suppliers have reported**","Bill missing? Ask the supplier to report it, and wait to claim","Being in GSTR-2B alone isn't enough. You need the goods and the bill too"]},
+{"kicker":"Check 3 · Payment","title":"Pay the supplier within 180 days","badge":"Counted from the invoice date","list":["Not paid in 180 days? The ITC has to be **reversed, with interest**","Pay later, and you can claim that ITC again","This rule doesn't cover reverse charge purchases"]},
+{"dark":true,"kicker":"One more thing","title":"So how long do you keep the bill?","text":"72 months (6 years) from the due date of that year's GST annual return. Longer if a case is pending.","cta":"Save this, and share it with a shop owner who keeps bills in a drawer.","small":"General information only, not advice for your specific case. Rules as on 20 Dec 2026."}
+]}

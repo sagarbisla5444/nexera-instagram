@@ -1,0 +1,3 @@
+Gap-day carousel + 1 story for 20 Dec 2026, 12:30 IST. Awaiting the owner's YES.
+Learning (20 Dec): Story Files reels hold viewers far better: ep01 139 views, skip 43.1%, avg watch 12.4s; ep02 117 views after about 13 hours, skip 55.4%, 9.8s. Earlier text reels: skip 65-81%. The shopkeeper theme is used here for that reason. Refund reel 26 views (same day as ep01).
+Facts (20 Dec): GSTR-2B condition: Tally, CAclubindia. 180 days, reversal with interest, re-claim: ICAI CA Journal Aug 2026, CAclubindia, Tally; reverse charge exception: ICAI. 72 months: CBIC flier, busy.in. Invoice details: busy.in, Tally. GSTR-3B 20 Dec, no extension found: TaxGuru, TaxGst.in listing. GST Amendment Bills 2026 in Parliament: no change to these rules reported (Outlook).
