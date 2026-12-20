@@ -1,12 +1,12 @@
 ITC not showing in GSTR-2B? You've got the bill, you've paid the supplier, and it's still stuck.
 
-That's what happened to Ramesh. His supplier hadn't reported the bill, so it never reached his GSTR-2B.
+Ramesh had the same problem. The bill was in his hand, the payment was done, but when they opened his GSTR-2B, that bill simply wasn't there.
 
 1. Check your GSTR-2B before you file.
-2. Bill missing? Ask the supplier to report it.
+2. Missing? Ask the supplier to report it.
 3. Claim the ITC once it shows up, if you're still within the time limit.
 
-Know a supplier who reports bills late? Send them this. Save it for your next GSTR-3B.
+Know a supplier who reports bills late? Send them this. Then save it for your next GSTR-3B.
 
 Episode 3 of NEXERA Story Files. A fictional story. General information only, not advice for your specific case.
 
