@@ -1,3 +1,4 @@
 Gap-day post for 22 Dec 2026, 12:30 IST: carousel + 1 question story. Also rendered as 5 story frames (stories-checks/) because on 20 Dec the owner chose stories over a feed post. Awaiting the owner's YES and choice.
 Facts (22 Dec): GSTR-2B drawn on the 14th: CalcGuru, SmartGST, ClearTax. No IMS action = deemed accepted: CalcGuru, SmartGST, TaxSocial. Pending held back: CalcGuru, SmartGST. Reject for wrong GSTIN/not yours: CalcGuru, TaxSocial. 'ITC not available' not claimed in 3B, credit notes reduce ITC: Form GSTR-2B (gst.kar.nic.in), ClearTax. Missing bill usually supplier not reported: Tally, CAclubindia.
 Ep03 went live 21 Dec 12:55 IST, posted from the Instagram app (not Windsor), with the owner's own caption (comment CTA, no disclaimer). Media 18110482070005939, https://www.instagram.com/reel/DhM7MtiPkhU/ . 134 views, skip 61.9% after one day.
+Skipped 22 Dec 2026: no YES by 22:00 IST.
