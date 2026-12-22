@@ -1,0 +1,11 @@
+3 things to check in GSTR-2B before you take ITC. Most people only look at the total.
+
+1. Is every bill there? Match it with your purchase register, one bill at a time. Missing? The supplier usually hasn't reported it yet.
+2. Which part is it in? Only the "ITC available" part goes into your GSTR-3B. Anything under "ITC not available" stays out.
+3. Did you act in IMS? GSTR-2B is drawn on the 14th, so accept, reject or keep invoices pending before then. Do nothing and they count as accepted.
+
+Save this. Share it with someone who files their own GST return.
+
+General information only, not advice for your specific case.
+
+#GST #ITC #GSTR2B #SmallBusiness #Rohtak

@@ -1,0 +1,53 @@
+{
+ "frames": [
+  {
+   "kicker": "Before your next GSTR-3B",
+   "title": "3 things to check in GSTR-2B",
+   "list": [
+    "Is every bill there?",
+    "Is any ITC 'not available'?",
+    "Did you act in IMS by the 14th?"
+   ],
+   "text": "GSTR-2B is the statement of ITC your suppliers have reported for you.",
+   "tap": "Tap \u2192"
+  },
+  {
+   "kicker": "Check 1 \u00b7 Your bills",
+   "title": "Match it with your purchase register",
+   "text": "Bill by bill.",
+   "list": [
+    "A bill in your books but **not in GSTR-2B**? Usually the supplier hasn't reported it yet",
+    "Ask them to report it, and claim it only once it shows",
+    "Check the GSTIN, invoice number and tax amount too"
+   ]
+  },
+  {
+   "kicker": "Check 2 \u00b7 Two parts",
+   "title": "'Available' and 'not available' aren't the same",
+   "text": "Read both parts.",
+   "list": [
+    "Only the **ITC available** part goes into your GSTR-3B",
+    "Credit shown under **ITC not available** is for information. Don't claim it",
+    "Credit notes from suppliers **reduce** your ITC"
+   ]
+  },
+  {
+   "kicker": "Check 3 \u00b7 IMS",
+   "title": "Act on your invoices before the 14th",
+   "text": "GSTR-2B is drawn on the 14th.",
+   "list": [
+    "**Accept:** goes into GSTR-2B",
+    "**Reject:** for a bill that isn't yours or is wrong",
+    "**Pending:** held back this month",
+    "**No action** counts as accepted"
+   ]
+  },
+  {
+   "kicker": "In short",
+   "title": "Check GSTR-2B before every GSTR-3B",
+   "text": "Match the bills, read both parts, and act in IMS before the 14th.",
+   "box": "Save this, and share it with someone who files their own GST return.",
+   "small": "General information only, not advice for your specific case. Rules as on 22 Dec 2026."
+  }
+ ]
+}
