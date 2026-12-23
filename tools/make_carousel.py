@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Render Instagram carousel slides (1080x1350 JPEG) from a JSON spec.
 Usage: python3 make_carousel.py spec.json outdir
 Spec: {"slides":[{"dark":true,"kicker":"..","swipe":true,"title":"..","cards":[["20 Dec","text"]],"badge":"..","list":["**bold** ok"],"text":"..","cta":"..","small":".."}]}"""
@@ -32,3 +33,48 @@ with sync_playwright() as p:
         el.screenshot(path=str(out / f'slide{i+1}.jpg'), type='jpeg', quality=93)
     b.close()
 print('ok', len(spec['slides']))
+=======
+"""Render Instagram carousel slides (1080x1350 PNG, navy + gold) from a JSON spec.
+Usage: python3 make_carousel.py spec.json outdir
+Spec: {"slides":[{"kicker":"..","title":"..","big":"..","text":"..","small":".."}], "footer":"Nexera Financial Services | Rohtak | Haldwani"}"""
+import sys, json, asyncio, pathlib, html
+from playwright.async_api import async_playwright
+spec = json.load(open(sys.argv[1])); out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+foot = html.escape(spec.get('footer', 'Nexera Financial Services | Rohtak | Haldwani'))
+def slide(i, s, n):
+    e = lambda k: html.escape(s.get(k, ''))
+    return f'''<div class="s" id="s{i}">
+<div class="bar"></div>
+<div class="top"><span class="brand">NEXERA</span><span class="pg">{i+1}/{n}</span></div>
+<div class="mid">
+{f'<div class="kicker">{e("kicker")}</div>' if s.get('kicker') else ''}
+{f'<div class="big">{e("big")}</div>' if s.get('big') else ''}
+{f'<div class="title">{e("title")}</div>' if s.get('title') else ''}
+{f'<div class="text">{e("text")}</div>' if s.get('text') else ''}
+{f'<div class="small">{e("small")}</div>' if s.get('small') else ''}
+</div>
+<div class="foot">{foot}</div></div>'''
+n = len(spec['slides'])
+page = f'''<html><head><style>
+*{{box-sizing:border-box;margin:0}} body{{background:#000}}
+.s{{width:1080px;height:1350px;background:linear-gradient(160deg,#0B1F3A 0%,#102a4d 100%);color:#fff;font-family:Poppins,Inter,sans-serif;position:relative;padding:90px 84px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}}
+.bar{{position:absolute;left:0;top:0;width:100%;height:14px;background:#C9A24B}}
+.top{{display:flex;justify-content:space-between;align-items:center}}
+.brand{{color:#C9A24B;font-weight:700;letter-spacing:8px;font-size:34px}} .pg{{color:#9fb0c8;font-size:28px}}
+.mid{{display:flex;flex-direction:column;gap:30px}}
+.kicker{{color:#C9A24B;font-size:34px;font-weight:600;letter-spacing:3px;text-transform:uppercase}}
+.big{{color:#C9A24B;font-size:190px;font-weight:700;line-height:1}}
+.title{{font-size:68px;font-weight:700;line-height:1.18}}
+.text{{font-size:44px;line-height:1.4;color:#e6edf7;font-weight:400}}
+.small{{font-size:28px;line-height:1.4;color:#9fb0c8}}
+.foot{{border-top:3px solid #C9A24B;padding-top:26px;color:#C9A24B;font-size:30px;font-weight:600}}
+</style></head><body>{''.join(slide(i,s,n) for i,s in enumerate(spec['slides']))}</body></html>'''
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width':1080,'height':1350})
+        await pg.set_content(page); await pg.wait_for_timeout(400)
+        for i in range(n): await pg.locator(f'#s{i}').screenshot(path=str(out / f'slide{i+1}.png'))
+        await b.close()
+    print('ok', n)
+asyncio.run(main())
+>>>>>>> ed5be9a (Audit 23 Dec: caption lint gate, one-item-per-day check, new playbook rules, carousel tool)

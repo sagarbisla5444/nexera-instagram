@@ -10,6 +10,7 @@ Tools: `tools/make_reel.py` (renders a reel from a JSON spec, `--preview` makes 
 3. **Facts:** every date, section number, limit or rate must be confirmed by at least two reliable sources found today (prefer incometax.gov.in, gst.gov.in, cbic-gst.gov.in, mca.gov.in, PIB, then major outlets like Economic Times, Business Standard, Taxmann, CAclubindia). If sources disagree, leave the detail out. End every reel and caption with: "General information only, not advice for your specific case."
 4. Language: **English**. Brand: navy #0F1E3D, gold #C9A54C, cream #F7F4EC, NEXERA footer (built into the template).
 5. No ads, boosts or anything that spends money without the owner's separate approval of the exact budget.
+6. **Audit rules of 23 Dec 2026 apply (see the section at the end of this file). They override anything above that conflicts.**
 
 ## Daily steps
 1. **Learn from past reels.** With `get_data` on connector `instagram` (date_preset `last_30dT`), pull for each reel: `media_id, timestamp, media_caption, media_views, media_reach, media_reel_avg_watch_time, media_reel_skip_rate, media_saved, media_shares, media_reel_total_interactions`. Append new rows to `data/performance.csv`. Note which hook style had the lowest skip rate and highest avg watch time; prefer that style.
@@ -48,3 +49,17 @@ Across each week of reels and stories aim for: **60% educational** (deadlines, e
 - Stickers (polls, question boxes) cannot be added through the API; ask the question in the frame text, or the owner adds the sticker in the app.
 - **Gap-day posts (owner, 17 Dec 2026):** research and build the carousel that morning with `tools/make_carousel.py`, plus one story, send for approval, publish at 12:30 after the YES. No voice key needed.
 - **Check before every new reel (owner, 20 Dec 2026):** review the last reels' numbers and weak points, what competitors and current trends are doing, and the caption and hashtags; apply what helps, then publish. See `posts/story-files/analysis-2026-12-20.md`.
+
+## Audit rules (23 Dec 2026, after a full channel audit)
+**What the audit found (live data, 24 Nov to 23 Dec):** 8 items (7 reels, 1 carousel), 12 followers, 0 follows from posts, 1 comment in total. Reach per reel 30 to 211; skip rate 48% to 80% (best: the shop-owner story reels, worst: the plain deadline explainers). Two reels went out on 17 Dec (same day). The Episode 3 caption (21 Dec) went live broken: hashtags typed as plain words, no disclaimer, no "fictional story" line, and a "check karwana hai" line that reads like a solicitation. No carousel since 7 Dec.
+
+**New rules**
+1. **Caption gate.** Run `python3 -I tools/caption_lint.py posts/<slug>/caption.txt` (add `--story` for Nexera Story Files episodes). It must print PASS (WARN lines are judgement calls) before the owner is asked for approval, and again on the exact text sent to `create_video_post`. Never publish a caption that fails.
+2. **Caption shape for every item:** line 1 hook, 2 to 4 value lines, one engagement prompt, then (story episodes only) "A fictional story.", then "General information only, not advice for your specific case.", then ONE hashtag line of 6 to 8 real #tags (always #Rohtak #Haldwani #NEXERAFinancial). Hashtags are always the last line; every word on that line starts with #.
+3. **One feed item per day.** Before publishing, read today's media with `get_data` (connector `instagram`, fields `timestamp, media_product_type, media_permalink`, date_preset `last_3dT`). If anything was already posted today (IST), do not publish; tell the owner. The daily-reel routine pauses on days the owner's Story Files or carousel schedule has an item.
+4. **Engagement prompt.** The owner approved "Comment mein GST likho" (16 Dec). Use it only as an engagement prompt or question ("Aapne GSTR-2B kab check kiya tha? Comment mein GST likho"). Never "check karwana hai", "madad chahiye", "DM us", offers, prices or "best".
+5. **Hook and retention.** Plain deadline explainers get the lowest reach, so give priority to story reels with a person and a mistake in the first line. Hook in the first 2 seconds with the number or the mistake; scene 1 must change the picture within 3 seconds; target skip rate under 55% (the 17 Dec shop-owner reel reached 48%). Keep reels at 25 to 35 s.
+6. **Mix.** At least 2 carousels a week (they were missing). Carousels use `tools/make_carousel.py`.
+7. **Facts.** Same two-source rule. A claim about ITC needs: the supplier has filed the invoice in GSTR-1/IFF and it shows in the buyer's GSTR-2B (section 16(2)(aa), in force from 1 Jan 2022).
+8. **Profile (owner edits in the app, the API cannot).** Bio link should be the short `https://wa.me/919896882241?text=Namaste%2C%20mujhe%20GST%2FITR%20mein%20madad%20chahiye`; the current link is double-encoded and shows "%2C" in the pre-filled message. Replace "DM for Assistance" with a neutral line such as "Updates on GST, ITR and compliance".
+
