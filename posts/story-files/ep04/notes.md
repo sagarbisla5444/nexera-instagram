@@ -16,3 +16,4 @@ Not fixable without the Sarvam key (re-voicing): the spoken and on-screen closin
 - Closing line "Comment mein GST likho" replaced with the allowed CTA: "Save करो, और दुकान पर bill बनाने वाले को share करो।" / "Save karo, aur bill banane wale ko share karo."
 - Middle 4-25 s and end card unchanged apart from the v2 safe-zone fix and disclaimer. Under the new lines, a loop of the reel's own background bed.
 - Caption line 1 now has the ₹64 figure.
+Published 23 Dec 12:31 IST via Windsor after the owner's YES: media 17903692377394326, https://www.instagram.com/reel/DhSCv_9SxQv/ . Comment 17920001352559412 posted (owner to pin in the app).
