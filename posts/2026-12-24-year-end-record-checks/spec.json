@@ -1,0 +1,8 @@
+{"slides":[
+{"dark":true,"swipe":true,"kicker":"Before 2026 ends","title":"5 record checks for your shop","cards":[["1","Cash"],["2","Bank"],["3","Stock"]],"text":"Plus 2 more: supplier balances and big cash payments. 10 minutes each, and your books start 2027 clean."},
+{"kicker":"Check 1 · Cash","title":"Count the cash in the drawer","badge":"Then open the cash book","list":["Counted cash should equal the **cash book balance**","Gap? Look for an expense or a withdrawal nobody wrote down"]},
+{"kicker":"Check 2 · Bank","title":"Match the bank statement","badge":"Entry by entry","list":["Every entry in the passbook should be in your books","Watch for **bank charges, interest** and cheques not yet cleared"]},
+{"kicker":"Checks 3 and 4 · Stock and suppliers","title":"Count the stock, ask for statements","list":["**Stock:** count what's on the shelf and compare it with your records. Note damaged or expired goods","**Suppliers:** ask for their ledger statement and match it with your books"]},
+{"kicker":"Check 5 · Cash payments","title":"Paid over ₹10,000 in cash to one person in a day?","badge":"For a business expense","list":["That expense **can't be deducted** for income tax","For hiring goods vehicles, the limit is **₹35,000**","Pay through the bank instead: account payee cheque or bank transfer"]},
+{"dark":true,"kicker":"Also on 31 December","title":"2 dates you can't miss","cards":[["ITR","Belated return for FY 2025-26"],["GSTR-9","If turnover was above ₹2 crore"]],"cta":"Which check will you do first? Comment mein GST likho.","small":"General information only, not advice for your specific case. Rules as on 24 Dec 2026."}
+]}
