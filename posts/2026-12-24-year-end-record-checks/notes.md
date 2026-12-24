@@ -5,3 +5,4 @@ Left out: e-way bill 14 digits from 1 Jan 2027 (TaxGuru calls it a proposal, Cal
 Fixed tools/make_carousel.py: a merge left conflict markers in it (commit c91b8d4); restored the 82b15b1 version (JPEG output, needed for Instagram carousels).
 16:00 IST: owner (live session) chose the carousel, asked for 19:30 IST and a Hinglish caption + pinned comment ("hindi m hi rhna do"). English caption kept as caption_en.txt. Hinglish caption lint PASS (1 warn); detect.py 56.8 REVIEW, VOICE signal only (it counts English contractions/pronouns, not meaningful for Hinglish). 31 Dec dates re-checked today: TaxGuru, SAG Infotech (belated ITR); Taxmann, CalcGuru (GSTR-9). No extension found.
 21:45 IST: owner chose Ep05 for 25 Dec 19:30 instead; this carousel is NOT posted on 24 Dec (skipped, one feed item a day). Ready for a later date.
+Skipped 24 Dec 2026: no YES by 22:00 IST.
