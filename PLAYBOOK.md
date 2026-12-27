@@ -70,3 +70,4 @@ Across each week of reels and stories aim for: **60% educational** (deadlines, e
 - **Daily stories restarted** (approved): countdown to 31 Dec every day 25 to 31 Dec, plus a teaser on reel/carousel days. Frames in `posts/2026-12-countdown-stories/<day>/`. Before posting, check `data/stories.csv` so a day's countdown is never posted twice.
 - Ep03 and ep04 live captions: the API cannot edit a published caption. Lint-passing text for the owner to paste in the app: `posts/story-files/ep03/caption_live_fix.txt`, `posts/story-files/ep04/caption_live_fix.txt`.
 - Bio check 25 Dec (API read): still "DM for Assistance" and the double-encoded wa.me link (%252C). Owner edits in the app.
+- **Boost (owner, 27 Dec 2026):** the owner confirmed a paid boost ran 24-26 Dec. Account reach counts paid reach, post insights do not; report boost results separately from organic numbers. Never start, change or stop a boost; that is the owner's call.
