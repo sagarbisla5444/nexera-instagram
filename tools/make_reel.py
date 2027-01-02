@@ -2,6 +2,7 @@
 Usage: python3 make_reel.py spec.json out.mp4 [--preview preview.jpg]
 Spec: {"scenes":[{"seconds":4,"kicker":"..","title":"..","pills":[..],"tag":"..","card":"text with **bold**","cta":"..","small":"..","number":"1"}]}
 The first scene is the hook: it is fully visible at frame 0 (no fade-in) so the cover and first second read instantly.
+Optional per-scene "instant": true shows the whole scene from its first frame (use on a hook with a bill). Optional "bill": {"head":[name,sub],"rows":[[label,value,key,okTick]],"only":[keys],"marks":[keys],"ok":bool}; optional "timer": N counts down on the bill.
 Optional "music": path to an audio file (royalty-free only) or "auto" (generated to the right length; "music_seed" picks the variation).
 Optional per-scene "say": Hinglish narration (Sarvam Bulbul v3, voice aditya). Scene length then follows the spoken line.
 Write "say" in Hinglish: Hindi in Devanagari, English terms in English letters.

@@ -1,0 +1,8 @@
+Is GST bill mein 3 galtiyan hain. Aapne kitni pakdi?
+1. Buyer ka GSTIN nahi: bill aapke GSTR-2B mein nahi aayega, ITC atak sakta hai.
+2. Rohtak se Rohtak sale par IGST: same state mein CGST + SGST lagta hai.
+3. HSN code nahi: Rs 5 crore tak turnover par B2B bill mein 4-digit HSN zaroori hai.
+Har purchase bill usi din check karo jis din aaye. Bill sample hai.
+Kitni galtiyan dikhi? Comment mein number likho, aur ek dukaandaar ko share karo.
+General information only, not advice for your specific case.
+#GST #GSTBill #Rohtak #Haldwani #NEXERAFinancial

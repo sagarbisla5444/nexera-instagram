@@ -1,0 +1,302 @@
+{
+ "music": "auto",
+ "music_seed": 2,
+ "scenes": [
+  {
+   "seconds": 5,
+   "instant": true,
+   "kicker": "On this GST bill",
+   "title": "Spot 3 mistakes",
+   "bill": {
+    "head": [
+     "ABC Traders",
+     "Rohtak, Haryana · GSTIN 06XXXXX0000X1ZX"
+    ],
+    "rows": [
+     [
+      "Invoice",
+      "No. 0458 · 02 Jan 2027",
+      "inv"
+     ],
+     [
+      "Buyer",
+      "XYZ Kirana, Rohtak (HR)",
+      "buyer"
+     ],
+     [
+      "Buyer GSTIN",
+      "—",
+      "bgst"
+     ],
+     [
+      "Item",
+      "Goods × 10",
+      "item"
+     ],
+     [
+      "HSN",
+      "—",
+      "hsn"
+     ],
+     [
+      "Taxable value",
+      "₹20,000",
+      "taxable"
+     ],
+     [
+      "IGST @ 18%",
+      "₹3,600",
+      "tax"
+     ],
+     [
+      "Total",
+      "₹23,600",
+      "total"
+     ]
+    ]
+   },
+   "timer": 5,
+   "say": "इस GST bill में 3 गलतियाँ हैं। 5 second में ढूंढो।"
+  },
+  {
+   "seconds": 5,
+   "kicker": "Mistake 1",
+   "title": "No buyer GSTIN",
+   "bill": {
+    "head": [
+     "ABC Traders",
+     "Rohtak, Haryana · GSTIN 06XXXXX0000X1ZX"
+    ],
+    "rows": [
+     [
+      "Invoice",
+      "No. 0458 · 02 Jan 2027",
+      "inv"
+     ],
+     [
+      "Buyer",
+      "XYZ Kirana, Rohtak (HR)",
+      "buyer"
+     ],
+     [
+      "Buyer GSTIN",
+      "—",
+      "bgst"
+     ],
+     [
+      "Item",
+      "Goods × 10",
+      "item"
+     ],
+     [
+      "HSN",
+      "—",
+      "hsn"
+     ],
+     [
+      "Taxable value",
+      "₹20,000",
+      "taxable"
+     ],
+     [
+      "IGST @ 18%",
+      "₹3,600",
+      "tax"
+     ],
+     [
+      "Total",
+      "₹23,600",
+      "total"
+     ]
+    ],
+    "only": [
+     "buyer",
+     "bgst",
+     "total"
+    ],
+    "marks": [
+     "bgst"
+    ]
+   },
+   "card": "Without it, this bill won't reach your **GSTR-2B**. Your ITC is at risk.",
+   "say": "पहली गलती: buyer का GSTIN नहीं। ये bill आपके GSTR-2B में नहीं दिखेगा।"
+  },
+  {
+   "seconds": 5,
+   "kicker": "Mistake 2",
+   "title": "Same state, but IGST",
+   "bill": {
+    "head": [
+     "ABC Traders",
+     "Rohtak, Haryana · GSTIN 06XXXXX0000X1ZX"
+    ],
+    "rows": [
+     [
+      "Invoice",
+      "No. 0458 · 02 Jan 2027",
+      "inv"
+     ],
+     [
+      "Buyer",
+      "XYZ Kirana, Rohtak (HR)",
+      "buyer"
+     ],
+     [
+      "Buyer GSTIN",
+      "—",
+      "bgst"
+     ],
+     [
+      "Item",
+      "Goods × 10",
+      "item"
+     ],
+     [
+      "HSN",
+      "—",
+      "hsn"
+     ],
+     [
+      "Taxable value",
+      "₹20,000",
+      "taxable"
+     ],
+     [
+      "IGST @ 18%",
+      "₹3,600",
+      "tax"
+     ],
+     [
+      "Total",
+      "₹23,600",
+      "total"
+     ]
+    ],
+    "only": [
+     "buyer",
+     "tax"
+    ],
+    "marks": [
+     "tax"
+    ]
+   },
+   "card": "Rohtak to Rohtak is a same-state sale: **CGST + SGST**. IGST is for sales to another state.",
+   "say": "दूसरी गलती: Rohtak से Rohtak sale, पर IGST लगा दिया। Same state में CGST और SGST लगता है।"
+  },
+  {
+   "seconds": 5,
+   "kicker": "Mistake 3",
+   "title": "HSN code missing",
+   "bill": {
+    "head": [
+     "ABC Traders",
+     "Rohtak, Haryana · GSTIN 06XXXXX0000X1ZX"
+    ],
+    "rows": [
+     [
+      "Invoice",
+      "No. 0458 · 02 Jan 2027",
+      "inv"
+     ],
+     [
+      "Buyer",
+      "XYZ Kirana, Rohtak (HR)",
+      "buyer"
+     ],
+     [
+      "Buyer GSTIN",
+      "—",
+      "bgst"
+     ],
+     [
+      "Item",
+      "Goods × 10",
+      "item"
+     ],
+     [
+      "HSN",
+      "—",
+      "hsn"
+     ],
+     [
+      "Taxable value",
+      "₹20,000",
+      "taxable"
+     ],
+     [
+      "IGST @ 18%",
+      "₹3,600",
+      "tax"
+     ],
+     [
+      "Total",
+      "₹23,600",
+      "total"
+     ]
+    ],
+    "only": [
+     "item",
+     "hsn"
+    ],
+    "marks": [
+     "hsn"
+    ]
+   },
+   "card": "Turnover up to ₹5 crore: **4-digit HSN** on every B2B bill. Above ₹5 crore: 6 digits.",
+   "say": "तीसरी गलती: HSN code नहीं। 5 crore तक turnover पर B2B bill में 4-digit HSN ज़रूरी है।"
+  },
+  {
+   "seconds": 4,
+   "kicker": "The correct bill",
+   "title": "All three fixed",
+   "bill": {
+    "head": [
+     "ABC Traders",
+     "Rohtak, Haryana · GSTIN 06XXXXX0000X1ZX"
+    ],
+    "rows": [
+     [
+      "Buyer GSTIN",
+      "06XXXXX0000X2ZY",
+      "bgst",
+      1
+     ],
+     [
+      "HSN",
+      "4-digit code",
+      "hsn",
+      1
+     ],
+     [
+      "CGST @ 9%",
+      "₹1,800",
+      "c",
+      1
+     ],
+     [
+      "SGST @ 9%",
+      "₹1,800",
+      "s",
+      1
+     ],
+     [
+      "Total",
+      "₹23,600",
+      "total"
+     ]
+    ],
+    "ok": true
+   },
+   "say": "सही bill ऐसा दिखता है: buyer GSTIN, HSN code, और CGST plus SGST।"
+  },
+  {
+   "seconds": 5,
+   "kicker": "Your turn",
+   "title": "How many did you spot?",
+   "cta": "Comment the number: 1, 2 or 3",
+   "card": "Check every purchase bill **the day it arrives**.",
+   "small": "Sample bill. General information only, not advice for your specific case. Rules as on 2 Jan 2027.",
+   "say": "आपने कितनी गलतियाँ पकड़ीं? Comment में number लिखो, और ये reel किसी दुकानदार को भेजो।"
+  }
+ ]
+}

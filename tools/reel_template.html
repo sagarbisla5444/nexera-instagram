@@ -30,6 +30,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B1730}
 .bar{position:absolute;left:0;top:240px;height:8px;background:#C9A54C;z-index:5;box-shadow:0 0 18px rgba(201,165,76,.8)}
 .small{font-size:30px;opacity:.6;margin-top:44px;line-height:1.4}
 .it{opacity:0}
+.bill{position:relative;margin-top:40px;width:754px;background:#FBF8F1;color:#1A2238;border-radius:22px;padding:26px 30px 18px;box-shadow:0 24px 60px rgba(0,0,0,.45);font-size:31px}
+.bill .bh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1A2238;padding-bottom:12px;margin-bottom:6px}
+.bill .bh b{font-family:'Poppins';font-size:36px;white-space:nowrap}.bill .bh span{font-size:22px;opacity:.7;text-align:right;margin-left:20px;line-height:1.3}
+.bill .r{position:relative;display:flex;justify-content:space-between;padding:11px 12px;border-bottom:2px dashed rgba(26,34,56,.18)}
+.bill .r:last-child{border-bottom:none;font-family:'Poppins';font-weight:700}
+.bill .r .l{opacity:.65}.bill .r .v{font-weight:600;text-align:right}.bill .r.hx .v{padding-right:46px}
+.bill .ring{position:absolute;inset:-4px -8px;border:6px solid #E5484D;border-radius:16px;opacity:0}
+.bill .x{position:absolute;right:-6px;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:#E5484D;color:#fff;font-family:'Poppins';font-weight:700;font-size:34px;display:flex;align-items:center;justify-content:center;opacity:0}
+.bill .x.ok{background:#1F9D55}
+.timer{position:absolute;right:-30px;top:-46px;width:124px;height:124px;border-radius:50%;background:#C9A54C;color:#0F1E3D;font-family:'Poppins';font-weight:700;font-size:64px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(201,165,76,.5);z-index:2}
 #flash{position:absolute;inset:0;background:#C9A54C;opacity:0;z-index:4;pointer-events:none}
 </style></head><body><div id="stage">
 <div id="bg"></div><div id="grid"></div><div class="orb" id="o1"></div><div class="orb" id="o2"></div><div id="dots"></div>
@@ -55,6 +65,10 @@ function build(spec){
     if(sc.kicker) h+=`<div class="kick it"><span class="ln"></span>${esc(sc.kicker)}</div>`;
     if(sc.title) h+=`<div class="h ${sc.title.length>38?'m':''}">${words(sc.title)}</div>`;
     if(sc.pills) h+=`<div class="row">${sc.pills.map((p,i)=>`<div class="pill it"><div class="n">${i+1}</div><div class="t">${esc(p)}</div></div>`).join('')}</div>`;
+    if(sc.bill){const B=sc.bill,rows=B.only?B.rows.filter(r=>B.only.includes(r[2])):B.rows;
+      h+=`<div class="bill it">${B.head?`<div class="bh"><b>${esc(B.head[0])}</b><span>${esc(B.head[1]||'')}</span></div>`:''}`+
+      rows.map(r=>{const m=(B.marks||[]).includes(r[2]),ok=B.ok;return `<div class="r${m||(ok&&r[3])?' hx':''}"><span class="l">${esc(r[0])}</span><span class="v" style="${m?'color:#E5484D':''}">${esc(r[1])}</span>${m?'<span class="ring"></span><span class="x">✕</span>':''}${ok&&r[3]?'<span class="x ok">✓</span>':''}</div>`}).join('')+
+      (sc.timer?`<div class="timer" data-t="${sc.timer}">${sc.timer}</div>`:'')+`</div>`}
     if(sc.tag) h+=`<div class="tag it">${esc(sc.tag)}</div>`;
     if(sc.card) h+=`<div class="card it">${rich(sc.card)}<span class="shine"></span></div>`;
     if(sc.cta) h+=`<div class="cta it">${esc(sc.cta)}</div>`;
@@ -62,7 +76,7 @@ function build(spec){
     d.innerHTML=h;box.appendChild(d);
     const ws=[...d.querySelectorAll('.w')];
     const numW=ws.find(w=>/₹|%|\d,\d/.test(w.textContent));
-    S.push({el:d,a,b:t,i:si,ws,numW,numTxt:numW?numW.textContent:null});
+    S.push({el:d,a,b:t,i:si,ws,numW,numTxt:numW?numW.textContent:null,instant:!!sc.instant});
   });
   T=t;return t;
 }
@@ -97,7 +111,7 @@ function render(t){
     el.style.transform=`translate(${ix}px,${oy}px) scale(${kb*iz*oz})`;
     el.style.filter=`blur(${(1-inP)*10+outP*8}px)`;
     if(si>0&&t-a<0.12) flash=Math.max(flash,0.10*(1-(t-a)/0.12));
-    const lt=si==0?t+0.6:t-a; // local time (hook is visible from frame 0)
+    const lt=s.instant?t-a+5:(si==0?t+0.6:t-a); // local time (hook is visible from frame 0)
     // kicker
     const k=el.querySelector('.kick');
     if(k){const p=eOut((lt-0.05)/0.5);k.style.opacity=p;k.style.letterSpacing=(0.5-0.28*p)+'em';k.querySelector('.ln').style.width=(70*eOut((lt-0.1)/0.6))+'px'}
@@ -117,6 +131,12 @@ function render(t){
         it.style.clipPath=`inset(0 ${100-100*p}% 0 0 round 26px)`;it.style.transform=`translateX(${(1-p)*-60}px)`;
         const sh=it.querySelector('.shine');sh.style.left=(-200+1100*clamp((lt-st-0.5)/0.9))+'px';
         it.querySelectorAll('.hl').forEach((hl,hi)=>hl.style.width=(100*eOut((lt-st-0.55-hi*0.15)/0.4))+'%');return}
+      if(it.classList.contains('bill')){const p=eOut((lt-st)/0.5);it.style.opacity=clamp((lt-st)/0.2);
+        it.style.transform=`translateY(${(1-p)*80}px) rotate(${(1-p)*-2}deg)`;
+        it.querySelectorAll('.ring').forEach((r,ri)=>{const q=eBack((lt-st-0.6-ri*0.2)/0.4);r.style.opacity=clamp((lt-st-0.6-ri*0.2)/0.15);r.style.transform=`scale(${1.3-0.3*q})`});
+        it.querySelectorAll('.x').forEach((r,ri)=>{const q=eBack((lt-st-0.8-ri*0.15)/0.35);r.style.opacity=clamp((lt-st-0.8-ri*0.15)/0.1);r.style.transform=`scale(${q})`});
+        const tm=it.querySelector('.timer');if(tm){const n=+tm.dataset.t;tm.textContent=Math.max(1,Math.ceil(n-(t-a)));tm.style.transform=`scale(${1+0.08*Math.abs(Math.sin((t-a)*Math.PI))})`}
+        return}
       const p=eOut((lt-st)/0.5);it.style.opacity=p;it.style.transform=`translateY(${(1-p)*50}px)`;
       if(it.classList.contains('cta')) it.style.transform+=` scale(${1+0.04*Math.sin(t*5)*clamp(lt-st-0.5)})`;
     });
