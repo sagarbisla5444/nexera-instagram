@@ -1,6 +1,6 @@
 # Spot 3 mistakes on this GST bill (built 2 Jan 2027, owner's request)
 
-Status: **rendered with voice (`reel.mp4`, 28.6 s), waiting for the owner's YES, not published.** Final: add the key, then `python3 tools/make_reel.py posts/2027-01-02-spot-3-bill-mistakes/spec.json posts/2027-01-02-spot-3-bill-mistakes/reel.mp4 --preview posts/2027-01-02-spot-3-bill-mistakes/preview.jpg`. Or the owner records the voice lines below himself (face or voice) and we mux them.
+Status: **published 2 Jan 2027 12:31 IST** (owner YES), media 18151598146576657, https://www.instagram.com/reel/DhrytOFxJE7/
 
 ## Competitor research (public sources only; Instagram blocks reading reels directly)
 - CA Mukander Beniwal (210K, avg 21.1K views): top 10 = 72.4K, 52.8K, 51.7K, 31.7K, 28.1K, 26.8K, 24.3K, 20.7K, 16.3K, 14.7K. Three of them drew 258, 385 and 157 comments against 0-7 on the others, which points to a comment prompt ("comment X") doing the work. Topics are not listed (Reelax).
