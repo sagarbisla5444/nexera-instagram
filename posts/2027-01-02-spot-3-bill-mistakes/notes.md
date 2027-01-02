@@ -1,6 +1,6 @@
 # Spot 3 mistakes on this GST bill (built 2 Jan 2027, owner's request)
 
-Status: **draft, not approved, not published.** `preview_novoice.mp4` has music only (SARVAM_API_KEY is missing, and the playbook says no reel without voice). Final: add the key, then `python3 tools/make_reel.py posts/2027-01-02-spot-3-bill-mistakes/spec.json posts/2027-01-02-spot-3-bill-mistakes/reel.mp4 --preview posts/2027-01-02-spot-3-bill-mistakes/preview.jpg`. Or the owner records the voice lines below himself (face or voice) and we mux them.
+Status: **rendered with voice (`reel.mp4`, 28.6 s), waiting for the owner's YES, not published.** Final: add the key, then `python3 tools/make_reel.py posts/2027-01-02-spot-3-bill-mistakes/spec.json posts/2027-01-02-spot-3-bill-mistakes/reel.mp4 --preview posts/2027-01-02-spot-3-bill-mistakes/preview.jpg`. Or the owner records the voice lines below himself (face or voice) and we mux them.
 
 ## Competitor research (public sources only; Instagram blocks reading reels directly)
 - CA Mukander Beniwal (210K, avg 21.1K views): top 10 = 72.4K, 52.8K, 51.7K, 31.7K, 28.1K, 26.8K, 24.3K, 20.7K, 16.3K, 14.7K. Three of them drew 258, 385 and 157 comments against 0-7 on the others, which points to a comment prompt ("comment X") doing the work. Topics are not listed (Reelax).
@@ -24,13 +24,13 @@ Status: **draft, not approved, not published.** `preview_novoice.mp4` has music 
 2. Same-state sale: CGST + SGST. IGST paid by mistake has to be paid again under the correct head, and the wrong head refunded under s.77 CGST / s.19 IGST (Circular 162/18/2021; Busy).
 3. HSN: 4 digits on B2B invoices up to Rs 5 crore turnover, 6 digits above (from 1 Apr 2021; ClearTax; Rule 46 proviso, CBIC).
 
-## Voice lines (Hinglish, one per scene)
-1. इस GST bill में 3 गलतियाँ हैं। 5 second में ढूंढो।
-2. पहली गलती: buyer का GSTIN नहीं। ये bill आपके GSTR-2B में नहीं दिखेगा।
-3. दूसरी गलती: Rohtak से Rohtak sale, पर IGST लगा दिया। Same state में CGST और SGST लगता है।
-4. तीसरी गलती: HSN code नहीं। 5 crore तक turnover पर B2B bill में 4-digit HSN ज़रूरी है।
-5. सही bill ऐसा दिखता है: buyer GSTIN, HSN code, और CGST plus SGST।
-6. आपने कितनी गलतियाँ पकड़ीं? Comment में number लिखो, और ये reel किसी दुकानदार को भेजो।
+## Voice lines (Hinglish, Aditya, trimmed 2 Jan so the reel stays 28.6 s)
+1. इस GST bill में 3 गलतियाँ हैं। ढूंढो!
+2. पहली: buyer का GSTIN नहीं। तो ITC अटक सकता है।
+3. दूसरी: Rohtak से Rohtak sale पर IGST। यहाँ CGST और SGST लगेगा।
+4. तीसरी: HSN code ही नहीं लिखा।
+5. सही bill ऐसा दिखता है।
+6. कितनी पकड़ीं? Comment में number लिखो।
 
 Caption: `caption.txt` (lint PASS, 0 warn). Pinned comment idea: "Answer: 3. Aapne kitni pakdi thi?"
 

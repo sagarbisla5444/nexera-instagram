@@ -55,8 +55,9 @@
      ]
     ]
    },
-   "timer": 5,
-   "say": "इस GST bill में 3 गलतियाँ हैं। 5 second में ढूंढो।"
+   "timer": 4,
+   "say": "इस GST bill में 3 गलतियाँ हैं। ढूंढो!",
+   "min_seconds": 4.5
   },
   {
    "seconds": 5,
@@ -119,7 +120,8 @@
     ]
    },
    "card": "Without it, this bill won't reach your **GSTR-2B**. Your ITC is at risk.",
-   "say": "पहली गलती: buyer का GSTIN नहीं। ये bill आपके GSTR-2B में नहीं दिखेगा।"
+   "say": "पहली: buyer का GSTIN नहीं। तो ITC अटक सकता है।",
+   "min_seconds": 4.5
   },
   {
    "seconds": 5,
@@ -181,7 +183,8 @@
     ]
    },
    "card": "Rohtak to Rohtak is a same-state sale: **CGST + SGST**. IGST is for sales to another state.",
-   "say": "दूसरी गलती: Rohtak से Rohtak sale, पर IGST लगा दिया। Same state में CGST और SGST लगता है।"
+   "say": "दूसरी: Rohtak से Rohtak sale पर IGST। यहाँ CGST और SGST लगेगा।",
+   "min_seconds": 4.5
   },
   {
    "seconds": 5,
@@ -243,7 +246,8 @@
     ]
    },
    "card": "Turnover up to ₹5 crore: **4-digit HSN** on every B2B bill. Above ₹5 crore: 6 digits.",
-   "say": "तीसरी गलती: HSN code नहीं। 5 crore तक turnover पर B2B bill में 4-digit HSN ज़रूरी है।"
+   "say": "तीसरी: HSN code ही नहीं लिखा।",
+   "min_seconds": 4
   },
   {
    "seconds": 4,
@@ -287,7 +291,8 @@
     ],
     "ok": true
    },
-   "say": "सही bill ऐसा दिखता है: buyer GSTIN, HSN code, और CGST plus SGST।"
+   "say": "सही bill ऐसा दिखता है।",
+   "min_seconds": 3
   },
   {
    "seconds": 5,
@@ -296,7 +301,8 @@
    "cta": "Comment the number: 1, 2 or 3",
    "card": "Check every purchase bill **the day it arrives**.",
    "small": "Sample bill. General information only, not advice for your specific case. Rules as on 2 Jan 2027.",
-   "say": "आपने कितनी गलतियाँ पकड़ीं? Comment में number लिखो, और ये reel किसी दुकानदार को भेजो।"
+   "say": "कितनी पकड़ीं? Comment में number लिखो।",
+   "min_seconds": 4.5
   }
  ]
 }
